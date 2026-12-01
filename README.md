@@ -1,5 +1,7 @@
 # Conditional Tests and Error Propagation for Tree Balance under Incomplete Observation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24727240.svg)](https://doi.org/10.5281/zenodo.24727240)
+
 ## Abstract
 
 A balance score can vary because a rooted tree changes, because the same abundances occupy different positions, or because sampling hides part of the tree. We derive exact conditional laws for abundance placement and combine them with finite topology laws and constrained reconstruction. Even on binary trees with two adjacent leaf depths, computing an arbitrary point probability is counting-hard. For a branch-balance score on metric trees, we project joint constraints on ancestry, lengths, observed mass and hidden branches onto the true score and paired pruning error. The same construction gives confidence bounds when the input constraints have joint coverage. We propagate the resulting sets to finite-cohort contrasts, ranks and Cox fits, and derive finite-sample and pointwise asymptotic results for cell and read counts. Exact enumeration and outward bounds on synthetic examples distinguish tests of a specified sampling distribution from tests of a score-level null hypothesis.
@@ -38,3 +40,5 @@ KJye Wang. *Conditional Tests and Error Propagation for Tree Balance under Incom
 ## Archive and rights
 
 GitHub maintains the report and its reproducible materials. Stable editions are archived on Zenodo. Cite the version DOI for the edition used. Substantive revisions use Zenodo’s new-version feature and receive a version DOI in the same series. The paper and research documentation use CC BY 4.0 and original software uses MIT. Third-party material retains its original terms. [Full rights notice](LICENSE) · [Citation metadata](CITATION.cff)
+
+Wang, KJye (2026). *Conditional Tests and Error Propagation for Tree Balance under Incomplete Observation* (Version 0.1). Zenodo. [Version DOI](https://doi.org/10.5281/zenodo.24727240) · [All versions](https://doi.org/10.5281/zenodo.24727239) · [Archived files](https://zenodo.org/records/24727240)

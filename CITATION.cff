@@ -9,6 +9,7 @@ version: "0.1"
 date-released: "2026-12-02"
 repository-code: "https://github.com/WKJye/tree-balance-inference"
 license-url: "https://github.com/WKJye/tree-balance-inference/blob/main/LICENSE"
+doi: "10.5281/zenodo.24727240"
 preferred-citation:
   type: unpublished
   title: "Conditional Tests and Error Propagation for Tree Balance under Incomplete Observation"
@@ -18,4 +19,7 @@ preferred-citation:
   year: 2026
   version: "0.1"
   date-released: "2026-12-02"
-  url: "https://github.com/WKJye/tree-balance-inference"
+  doi: "10.5281/zenodo.24727240"
+  url: "https://doi.org/10.5281/zenodo.24727240"
+  publisher:
+    name: Zenodo
