@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "Please cite the archived report version used."
+type: software
+title: "Conditional Tests and Error Propagation for Tree Balance under Incomplete Observation"
+authors:
+  - family-names: Wang
+    given-names: KJye
+version: "0.1"
+date-released: "2026-12-02"
+repository-code: "https://github.com/WKJye/tree-balance-inference"
+license-url: "https://github.com/WKJye/tree-balance-inference/blob/main/LICENSE"
+preferred-citation:
+  type: unpublished
+  title: "Conditional Tests and Error Propagation for Tree Balance under Incomplete Observation"
+  authors:
+    - family-names: Wang
+      given-names: KJye
+  year: 2026
+  version: "0.1"
+  date-released: "2026-12-02"
+  url: "https://github.com/WKJye/tree-balance-inference"

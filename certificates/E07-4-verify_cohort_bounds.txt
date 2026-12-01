@@ -1,0 +1,1 @@
+40 independent weak-order checks, exact synthetic cohort bounds, Cox ties/separation/flat and nonvertex extremum checks passed.

@@ -1,0 +1,143 @@
+\section{Joint projection of incomplete observations}
+A finite rooted tree has positive edge lengths and node masses $p_i\ge0$
+summing to one. Distances $d_{ij}$ are path lengths. For $i\ne j$ put
+\[
+ K_{ij}(k)=\frac{2d_{ij}}{d_{ij}+d_{ik}+d_{jk}},\quad
+ w_{ij}=p_i p_j\sum_k p_k K_{ij}(k).
+\]
+At incomparable nodes $i,j$, let $a,b$ be the masses of the two entire
+child subtrees of their lowest common ancestor that contain them.
+Set $\beta_{ij}=4ab/(a+b)^2$. A pair with an ancestral endpoint has
+$\beta_{ij}=0$; pairs of zero weight contribute zero. Define
+$\BB=\sum_{i<j}w_{ij}\beta_{ij}/W$ with $W=\sum_{i<j}w_{ij}$,
+and give a one-atom distribution score zero. The three distinct pair
+kernels for a triple sum to 2, while a coincident anchor gives 1 for
+the surviving pair. Expansion yields $W=(1-\sum_i p_i^3)/3$.
+This is the branch score of \cite{pruning}.
+
+Let $\theta=(\tau,\ell,q,e,C)$ comprise the surviving topology, its
+metric, normalized surviving masses, total missed mass and the entire
+hidden completion. The true score is $F(\theta)$, the corresponding
+surviving score $B_0(\theta)$, and the reported number $b(D)$ is a
+specified function of the data. All restrictions shared by the full
+and surviving tree belong to the \emph{same} set $\mathcal C(D)$.
+
+\begin{theorem}[Identified sets and coverage]\label{prj}
+For any nonempty constraint set the attainable scores are its image
+under $F$. The least closed interval containing that image has endpoints
+$\inf_{\mathcal C}F,\sup_{\mathcal C}F$. The analogous statements
+hold for $F-b(D)$ and $F-B_0$.
+If $\PP_\theta(\theta\in\mathcal C(D))\ge1-\alpha$ throughout the
+sampling model, the three projected intervals simultaneously cover their
+three true targets with probability at least $1-\alpha$. If a valid
+complete-data $p$-value is $p(\theta,D)$ under the null and the missed
+coverage is at most $\gamma$, a valid $p$-value is
+\[
+ \min\{1,\gamma+\sup_{\theta'\in\mathcal C(D)}p(\theta',D)\};
+\]
+use one for an empty set.
+\end{theorem}
+\begin{proof}
+Taking pointwise images of the containment event proves simultaneous
+coverage; an outward numerical relaxation preserves it. Any closed
+interval containing the image must contain both its infimum and its
+supremum, even if the feasible endpoints are open. Subtracting $b(D)$
+is a translation. Subtracting $B_0$ uses the same completion and can give
+a strictly shorter interval than independent optimization. For the
+$p$-value claim, at levels $\gamma\le\alpha<1$, rejection and coverage
+imply $p(\theta,D)\le\alpha-\gamma$. Add the noncoverage probability.
+Below $\gamma$ rejection is impossible, and level one is immediate.
+This is the Berger--Boos argument \cite{berger}.
+\end{proof}
+Simultaneous confidence constraints may be made by allocating the error
+budget to abundance, ancestry, calibration and a detection audit; the
+union bound does not require independent errors. Each marginal guarantee
+must apply to the actual selection and sampling procedure. Conditional
+sampling solely from detected clones identifies $q$ but supplies no
+information on $e$. For a separate, independent audit defining a hit
+in the fixed hidden class, zero hits out of $m$ yields the one-sided
+binomial upper bound $1-\alpha_e^{1/m}$.
+
+\begin{proposition}[Finite and unrestricted completions]
+With bounded numbers of labelled observed and hidden nodes, rational
+or real algebraic semialgebraic constraints, and the permitted topologies
+specified, the three projections in Theorem~\ref{prj} are computable to
+arbitrary positive endpoint precision (with $b(D)$ an algebraic input).
+For the unrestricted union of all finite completions, the lower endpoints
+$l_k$ with at most $k$ hidden nodes decrease to $L$ and upper endpoints
+$u_k$ increase to $U$ along nonempty classes. Suppose further that there
+are at most $V$ old marks and at least two available old marks covering
+all surviving mass. Conditional on the surviving tree, its masses and $e$,
+allow arbitrary finite hidden attachments and positive lengths, with no
+further hidden constraints. Then the same truncation can be chosen
+uniformly to any prescribed score accuracy, even when a surviving mass
+approaches zero.
+\end{proposition}
+\begin{proof}
+Suppress unmarked massless unary vertices preserving distances. With a
+bound on marks the resulting tree has only finitely many combinatorial
+types since its unmarked branching vertices have at least two children.
+Separate positive supports, contract allowed zero-length edges as distinct
+types, and handle the one-atom case explicitly. On any remaining
+type, path lengths are linear in edge lengths and every denominator in
+$F$ is positive. Threshold existence is real polynomial feasibility
+after clearing denominators, so quantifier elimination and binary search
+give the claimed hull, also with unbounded lengths. Empty classes are
+detected. Connected continuous images in one dimension are intervals;
+there is no requirement that their union over classes be connected.
+
+For increasing finite classes the strict threshold test $G<c$ is true
+in the union exactly when true for some finite $k$. Apply this to both
+signs for monotone endpoint convergence. The stopping bound uses two
+results of the companion pruning report \cite{pruning}: the uniform
+$48\|p-p'\|_1$ perturbation bound on a fixed tree, and finite hidden-atom
+sparsification at tolerance $\eta$ when $e,1-e$, the positive surviving
+coordinates and $W(q)$ have positive lower bounds. For $r\ge2$ available
+old marks, $r\le V$, introduce
+\[
+ e'=\sigma+(1-2\sigma)e,\qquad q'=(1-\rho)q+\rho\,\mathrm{Unif}(r).
+\]
+With $0<\sigma<1/2$, $0<\rho<1$, we have
+$e'\in[\sigma,1-\sigma]$, $\min q'\ge\rho/V$,
+$\max q'\le1-\rho/2$, and
+$W(q')\ge[1-(1-\rho/2)^2]/3$. These give one common finite $k$ in the
+cited approximation. Apply it in the desired one-sided direction, then
+restore the original masses $q,e$ on the sparse tree. Each of the two
+mass adjustments costs at most $48\cdot2(\sigma+\rho)$.
+No hidden-side constraints obstruct the restoration, and $B_0$ is the
+same before and after the procedure on the two original-parameter trees.
+Thus $l_k-d\le L\le l_k$, $u_k\le U\le u_k+d$,
+$d=\eta+192(\sigma+\rho)$. Zero hidden mass needs no added atom.
+\end{proof}
+
+\subsection{A gap caused by uncertain topology}
+In a synthetic model two observed types $A,B$ either form a fork with
+two equal lengths $t$, or a chain with successive lengths $t,t$. A
+missed leaf attaches to the root at distance one; the three masses are
+$(1-e)a,(1-e)(1-a),e$. Four calibration experiments, with observed
+successes/trials $8/200,136/200,110/200,5/10$, use probabilities
+$e,a,t/(1+t)$ and either $3/5$ or $2/5$ respectively.
+At total error budget $.05$, equal allocation to Clopper--Pearson
+inversions \cite{cp} and outward thousandth rounding gives
+$e\in[.013,.089]$, $a\in[.591,.760]$,
+$t\in[459/541,639/361]$ with both shapes admissible.
+The score hulls (outward six-place endpoints) are
+\[
+\begin{array}{lrr}
+ &F&F-B_0\\
+ \text{fork}&[.641246,.929922]&[-.113238,-.036954]\\
+ \text{chain}&[.002435,.113802]&[.002435,.113802].
+\end{array}
+\]
+In particular no score in $[.114,.641]$ is attainable. A report of
+$.8704$ gives the different error hull $[-.867965,.059522]$.
+To verify the continuum of parameter choices the implementation uses
+the three-point pair formula above. Each score is affine in
+$t/(2t+1)$ at fixed masses. At each endpoint clear denominators to get
+a polynomial ratio on the $(e,a)$ rectangle. In the tensor Bernstein
+basis a ratio with strictly positive denominator coefficients is a
+weighted average of coefficient ratios, because the basis is nonnegative.
+Rational interpolation and subdivision with feasible point witnesses
+bound both extrema to the specified tolerance. An independent program
+also tests all three targets on an explicitly supplied finite set of
+candidate topologies by rational strict-threshold queries.

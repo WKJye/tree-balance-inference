@@ -1,0 +1,81 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amssymb,graphicx,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\BB}{B_\star}
+\raggedbottom
+\hypersetup{pdftitle={Conditional Tests and Error Propagation for Tree Balance under Incomplete Observation},pdfauthor={KJye Wang},pdfsubject={Preprint --- Version 0.1}}
+\makeatletter
+\let\preprintsetauthors\@setauthors
+\renewcommand{\@setauthors}{\begingroup\let\MakeUppercase\@firstofone\preprintsetauthors\endgroup}
+\makeatother
+\title[Conditional inference for tree balance]{Conditional Tests and Error Propagation for Tree Balance under Incomplete Observation}
+\author{KJye Wang}
+\date{Preprint --- Version 0.1}
+\begin{document}
+\begin{abstract}
+A balance score can vary because a rooted tree changes, because the same abundances occupy different positions, or because sampling hides part of the tree. We derive exact conditional laws for abundance placement and combine them with finite topology laws and constrained reconstruction. Even on binary trees with two adjacent leaf depths, computing an arbitrary point probability is counting-hard. For a branch-balance score on metric trees, we project joint constraints on ancestry, lengths, observed mass and hidden branches onto the true score and paired pruning error. The same construction gives confidence bounds when the input constraints have joint coverage. We propagate the resulting sets to finite-cohort contrasts, ranks and Cox fits, and derive finite-sample and pointwise asymptotic results for cell and read counts. Exact enumeration and outward bounds on synthetic examples distinguish tests of a specified sampling distribution from tests of a score-level null hypothesis.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Tree balance can reflect imbalance of the branching structure, concentration
+of mass, or the position of mass relative to the root. A poorly resolved
+ancestral relationship adds a fourth source of variation. A statistical
+question about placement specifies what is held fixed and which positions
+are exchangeable; a question about measurement requires a joint
+observation law. We connect these questions to finite algorithms for two
+specified scores.
+
+The universal index $J^1$ and the conservative variant $J^{1c}$ were
+introduced by Lemant et al.\ \cite{lemant}. Manojlovi\'c et al.\
+\cite{manoj} derive the binary zero-internal-mass representation and
+study expected and minimal values. These authors define the scores
+used in our conditional placement problem. Our second target, the
+three-point distance-normalized branch score $\BB$, is developed in the
+companion report \cite{pruning}. It admits arbitrary positive edge lengths
+and positive mass at ancestral nodes; its bounded pair weights allow
+hidden-branch perturbation estimates that are uniform in length.
+Neither score reconstructs a tree on its own.
+
+Exact permutation inference with ties, maximization of a $p$-value over a
+nuisance confidence set, and general projection of confidence regions are
+established methods \cite{perm,berger,cp}. Our results specify the orbits,
+joint completions and test statistics for these tree problems. In particular
+we propagate dependence between the full and pruned tree, between thresholds
+tested on several resolutions, and between patient scores when an assay
+shares calibration parameters. The numerical examples use synthetic trees,
+assays and patient records.
+
+\input{sections/placement}
+\input{sections/projection}
+\input{sections/cohort}
+\input{sections/assay}
+\section{Scope and reproducibility}
+The reference computations cover the specified finite input families. They
+include an exact comparison of topology laws, continuous parameter
+enclosures, small-cohort order enumeration and full multinomial assay
+enumeration. The verification map gives each result's hypotheses, source
+derivation, Lean declarations where available and the limits of the
+certificates. The original computations and release preparation involved
+AI-assisted proof exploration, programming, exposition and checking.
+Independent specialist review has not been recorded.
+
+A general sparse approximation that preserves arbitrary constraints on
+hidden internal genealogies remains open. The adjusted Cox construction
+below uses a positive common margin; accurate classification when that
+margin vanishes requires further work. The regular and stationary
+asymptotic distributions are pointwise. Uniform adaptation across these
+regimes or unknown supports is a separate inference problem. Population
+cohort conclusions also require an appropriate sampling design.
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

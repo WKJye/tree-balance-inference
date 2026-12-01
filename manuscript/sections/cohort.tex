@@ -1,0 +1,139 @@
+\section{Propagation to a finite cohort}
+Let $x_i$ be the true score of individual $i$. Group, external response,
+observation time and event status are fixed in this section. A box
+$\prod I_i$ describes sharp feasible values if every coordinate value can
+be realized independently of the others. If two patients share a nuisance
+parameter it must be held common before projection; identical margins
+$[0,1]$ permit either $x_1=x_2$ identically or independently chosen scores.
+For independent feasible sets and fixed coefficients,
+\[
+ \inf\sum c_i x_i=\sum_{c_i>0} c_i\inf I_i+\sum_{c_i<0}c_i\sup I_i .
+\]
+The supremum exchanges endpoints. Componentwise bounds give one
+inequality; near-endpoint choices in finitely many coordinates give the
+reverse one. This includes group means and, by monotonicity of the chosen
+order statistic, the analogous median difference with groupwise median
+endpoints. Boxes obtained from outer intervals retain one-sided validity.
+
+\begin{proposition}[Feasible ranks]\label{ranks}
+On a box of bounded possibly open intervals, every attainable Spearman
+correlation using midranks and Kendall correlation using tie correction
+can be computed by finite ordered-partition enumeration. Undefined
+values can be detected separately.
+\end{proposition}
+\begin{proof}
+Sort the distinct interval endpoints, retain them and insert $n$ ordered
+interior grid points in every gap. Any realization uses at most $n$
+distinct values in a gap and can be order-preservingly mapped to grid
+points, preserving all endpoint equalities and openings. For an ordered
+partition, test its successive tie blocks in increasing order: take the
+smallest remaining grid value above the preceding value lying in every
+interval of the block. Each greedy prefix ends no higher than any
+feasible prefix, so this succeeds exactly for attainable orderings.
+Both rank statistics are functions of the weak order, and a constant
+variable makes either undefined. For a nonrectangular semialgebraic
+joint set, replace the greedy test by simultaneous equalities and strict
+inequalities on its score variables. This also handles holes in a
+patient's marginal support. Existing interval rank bounds are discussed
+by Opara and Hryniewicz \cite{rank}.
+\end{proof}
+A quadratic-time outer option uses pair signs $s_{ij}=\operatorname{sgn}
+(x_i-x_j)$ and $t_{ij}$ defined from the outcome. Kendall's numerator
+is $\sum s_{ij}t_{ij}$ and the denominator is
+$(\sum s_{ij}^2\sum t_{ij}^2)^{1/2}$ over $i<j$. For Spearman use
+centered midranks $z_i=\frac12\sum_{j\ne i}s_{ij}$ and centered outcome
+ranks $v_i$; the numerator is $\frac12\sum_{i<j}(v_i-v_j)s_{ij}$.
+Bound signs pairwise; a nonconstant ranking has at least $n-1$ untied
+pairs and $\sum z_i^2=(n^3-\sum_g n_g^3)/12$ for tie-block sizes $n_g$.
+This bounds denominators and allows a conservative joint interval even
+when exact enumeration is large.
+
+\begin{theorem}[Cox direction, separation and finite roots]\label{cox}
+Consider the unpenalized, single-covariate Cox partial log likelihood
+with Breslow ties \cite{cox,breslow}. At event time $t$, let $D_t\subseteq
+R_t$ be the event and risk sets, $d_t=|D_t|$, with all subjects entering
+at time zero and same-time censorings included. If every event risk set
+has constant exposure, the likelihood is flat. Otherwise it is strictly
+increasing if each event subject is a risk-set maximizer, and strictly
+decreasing if each is a minimizer. In every other case there is a unique
+finite maximizer; its sign is the sign of
+\[
+ U(0;x)=\sum_i c_i x_i,\qquad
+ c_i=\sum_t(\ind_{\{i\in D_t\}}-d_t\ind_{\{i\in R_t\}}/|R_t|).
+\]
+\end{theorem}
+\begin{proof}
+The log likelihood is
+$\sum_t[b\sum_{D_t}x_i-d_t\log\sum_{R_t}\exp(bx_i)]$.
+Its derivative $U(b;x)$ replaces each log sum by its exponential-weighted
+mean; the second derivative is minus the sum of $d_t$ times the
+corresponding variances. A nonconstant risk set makes this strictly
+negative for every finite $b$. At $b\to-\infty$ and $+\infty$ the
+weighted means tend to their minima and maxima, respectively. The two
+limits of the derivative therefore straddle zero strictly except in
+the two one-sided separation cases. Continuity and strict concavity now
+give the result; no events is covered by the flat case. This is a
+score-specific use of the classical monotone-likelihood phenomenon
+\cite{separation}.
+\end{proof}
+Ranks determine the regime. If every completion has a finite fit, bound
+its direction by the exact linear extrema of $U(0)$, checking whether a
+zero endpoint can actually be attained. For quantitative bounds, bracket
+$U(b;x)$ uniformly in $x$. For a single event, after multiplication by
+its positive denominator the sign is the sign of
+$\sum_{j\ne i}(x_i-x_j)\exp[b(x_j-c)]$. It is monotone in $x_i$,
+and, with $x_i$ fixed, each term can attain its extrema in $x_j$ only
+at a box endpoint or $x_i-1/b$. For several events, outward interval
+arithmetic and box subdivision preserve the common $x$. Uniform strict
+sign margins on compact boxes are eventually certified as interval
+widths and rounding errors decrease. A three-subject example with the
+only event at $c=1/2$, and exposures $c+1/10,c-a$ for the other two,
+yields $\widehat b=\log(10a)/(a+1/10)$, $a\in[1/5,1/2]$. Its maximum
+is interior since $\log(10a)=1+1/(10a)$ crosses exactly once.
+Checking only vertices misses this fit.
+
+With fixed adjustment covariates let $v_i=(x_i,z_i)$. On a compact
+joint feasible set suppose the minimum, over all completions and all unit
+directions $u$, of
+$\sum_t\sum_{i\in D_t}(\max_{j\in R_t}u^\top v_j-u^\top v_i)$ is
+$\gamma>0$. Then $\ell(\theta)\le-\gamma\|\theta\|$ and every fitted
+parameter lies in the ball of radius $\sum_t d_t\log|R_t|/\gamma$ by
+comparison to $\ell(0)$. This margin excludes any vector constant across
+every risk set, so the summed covariance Hessian is negative definite.
+A unique maximizer exists. Within that compact ball all feasible fits are
+the zero set of the joint score; interval boxes excluding zero in any
+component can be discarded. The released numerical solver handles the
+one-covariate case.
+
+\subsection{Two synthetic checks}
+In subject order, take the independent intervals
+\[
+ [.10,.25],\quad [.20,.35],\quad [.30,.48],\quad [.50,.65],\quad [.68,.80].
+\]
+The corresponding groups are
+$(0,0,1,1,1)$ and the external ranks are $(1,2,2,3,4)$. The fourth subject
+is the sole event while all five are at risk. Five weak orders are
+feasible. Exact endpoints for the group difference, Spearman and Kendall
+coefficients are $[29/150,37/75]$, $[\sqrt{64/95},1]$ and
+$[\sqrt{49/90},1]$. The $U(0)$ interval is $[3/125,33/125]$.
+All completions have finite positive fits, but the sharp coefficient
+endpoints are respectively in $[.67024,.67034]$ and $[11.04087,11.04098]$.
+
+In a separate experiment four subjects in each group each supply 2,000
+independent detected-cell labels and 6,000 independent binary audit
+observations. On the recorded outcome all audits are negative. With
+three observed terminal clones, $\pm1/20$ cell-proportion bounds and
+a hidden-mass cap $1/800$, the union of error probabilities is at most
+$48e^{-10}+8(799/800)^{6000}<.01$ by Hoeffding's inequality and
+the binomial void probability; a positive audit uses the full interval.
+If $a,b$ are the smallest and largest lower bounds on the three surviving
+proportions, the reduced-tree score is at least $4a(1-a)$, since every
+pair's split share lies in $[a,1-a]$. Companion bounds \cite{pruning}
+give a full-score lower bound $4a(1-a)-96/800$ and an upper bound
+$5[1-(799/800)b]$. All four scores in group A exceed all four in B on
+this joint set; the mean-difference hull is contained in
+$[157439/640000,1]$. Under exchangeable patient group labels, precisely
+two of the $\binom84=70$ allocations attain the observed maximal absolute
+difference for any compatible vector. Thus Theorem~\ref{prj} gives
+$1/35+.01=27/700$ as a valid robust two-sided $p$-value. The independent
+units in this randomization are the eight subjects.

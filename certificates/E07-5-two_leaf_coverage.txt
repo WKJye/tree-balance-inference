@@ -1,0 +1,4 @@
+cells p 1/2 coverage 0.977344 mean width 0.312252 unbiased mean 1
+cells p 4/5 coverage 0.982663 mean width 0.678081 unbiased mean 16/25
+reads p 1/2 coverage 0.969632 mean width 0.804981 unbiased mean 1
+reads p 4/5 coverage 0.978882 mean width 0.943311 unbiased mean 16/25

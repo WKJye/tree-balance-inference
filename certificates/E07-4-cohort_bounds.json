@@ -1,0 +1,89 @@
+{
+  "group1_minus_group0": [
+    "29/150",
+    "37/75"
+  ],
+  "spearman": {
+    "undefined_possible": false,
+    "min": {
+      "signed_square": "64/95",
+      "approx": 0.8207826816681233,
+      "witness": [
+        "5/24",
+        "1/5",
+        "3/10",
+        "1/2",
+        "17/25"
+      ]
+    },
+    "max": {
+      "signed_square": "1",
+      "approx": 1.0,
+      "witness": [
+        "1/10",
+        "3/10",
+        "3/10",
+        "1/2",
+        "17/25"
+      ]
+    }
+  },
+  "kendall_tau_b": {
+    "undefined_possible": false,
+    "min": {
+      "signed_square": "49/90",
+      "approx": 0.7378647873726218,
+      "witness": [
+        "5/24",
+        "1/5",
+        "3/10",
+        "1/2",
+        "17/25"
+      ]
+    },
+    "max": {
+      "signed_square": "1",
+      "approx": 1.0,
+      "witness": [
+        "1/10",
+        "3/10",
+        "3/10",
+        "1/2",
+        "17/25"
+      ]
+    }
+  },
+  "feasible_orders": 5,
+  "cox_regime_witnesses": {
+    "finite": [
+      "1/5",
+      "1/5",
+      "3/10",
+      "1/2",
+      "17/25"
+    ]
+  },
+  "cox_score_at_zero": [
+    "3/125",
+    "33/125"
+  ],
+  "cox_trial_bracket": {
+    "limits": [
+      "0",
+      "25"
+    ],
+    "verified_strictly_inside": true,
+    "positive_left_margin": "3/125",
+    "negative_right_margin": "20460773334175101105841561092327716302637448363/14626675478365367463980667845898440816254951501840"
+  },
+  "cox_sharp_endpoint_enclosures": [
+    [
+      "43925/65536",
+      "175725/262144"
+    ],
+    [
+      "723575/65536",
+      "2894325/262144"
+    ]
+  ]
+}

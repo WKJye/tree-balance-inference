@@ -1,0 +1,2 @@
+PASS: 16 exact PMFs and moments; 12424 PDA labelled trees and 62320 equally weighted Yule histories.
+PASS: profile bounds, counts, ranked histories and witnesses in 59 observation sets (14955 tree/observation comparisons).

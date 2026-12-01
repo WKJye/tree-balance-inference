@@ -1,0 +1,36 @@
+# 两叶平衡分数在仿射二项观测下的精确方差
+
+E07-5 原稿给出了二叶插件估计的首阶方差和偏差、仿射观测下的有限样本无偏校正。下面把同一校正量的方差精确算到有限 $n$，再验证校正前后的首阶方差相同。这里的有限样本方差是由原稿估计量推得的补充公式，不据此主张首次发表。[估计与观测原稿](../E07-5/README.md) · [原有两叶证明](../Lean/ExtensionAffineCells.lean) · [本次方差证明](../Lean/ExtensionAffineVariance.lean)
+
+## 校正后有两个方差项
+
+在任意正枝长树上，设丰度仅落在两枚互非祖先的节点，丰度为 $u,1-u$。真实分数为 $F=4u(1-u)$，与两点间距离无关。独立观测 $n$ 次，单次阳性概率 $r=a+bu$、$0\le r\le1$，已知 $b\ne0$。令 $K$ 为阳性次数，$v=r(1-r)$，$r'=K/n$，$u'=(r'-a)/b$。对 $n>1$，原稿使用的未裁剪校正为
+
+$$
+\widehat F_{\rm corr}=4\left[u'(1-u')+\frac{r'(1-r')}{(n-1)b^2}\right].
+$$
+
+它无偏，因此相对于真实树分数的均方误差等于方差。本次证明给出
+
+$$
+\operatorname{Var}(\widehat F_{\rm corr})
+ =\frac{16(1-2u)^2v}{nb^2}
+  +\frac{32v^2}{n(n-1)b^4}.
+$$
+
+第一项在 $u=1/2$ 消失，第二项仍保留有限样本波动。在直接细胞抽样 $a=0,b=1,u=1/2$ 时，方差恰为 $2/[n(n-1)]$。`tree_variance` 直接以实际两节点地址树的分数为中心；`balanced_cells` 给出平衡点的等式。[Lean 证明](../Lean/ExtensionAffineVariance.lean)
+
+令 $Y=K-nr$，$T=Y^2-(1-2r)Y-nv$。独立标签抽样律给出 $E[Y]=E[T]=E[YT]=0$、$E[Y^2]=nv$、$E[T^2]=2n(n-1)v^2$。将校正误差写成 $4(1-2u)Y/(nb)-4T/[n(n-1)b^2]$，其两部分不相关，平方取期望即得到上式。`central_moments` 对任意四次多项式在 $Y$ 处的期望作归纳；`orthogonal_second_moment` 对任意 $A,B$ 计算 $E[(AY+BT)^2]$。[乘积抽样与二项计数](../Lean/ExtensionAffineCells.lean) · [四阶矩计算](../Lean/ExtensionAffineVariance.lean)
+
+## 插件估计与原稿的首阶方差
+
+对插件估计 $\widehat F=4u'(1-u')$，设 $g=4(1-2u)/b$，$c=-4/b^2$。对每个 $n\ge1$ 有
+
+$$
+E[\widehat F]=F+cv/n,\qquad
+\operatorname{Var}(\widehat F)
+ =nv\left(\frac{g}{n}+\frac{c(1-2r)}{n^2}\right)^2
+ +2n(n-1)v^2\left(\frac{c}{n^2}\right)^2 .
+$$
+
+因此插件与无偏校正两者的 $n\operatorname{Var}$ 都趋于 $g^2v$。直接细胞标签对应 $16u(1-u)(1-2u)^2$，即原稿程序列出的首阶系数。有限样本方差可以不同。取 $n=24,u=1/2$，直接细胞模型的插件与校正方差分别为 $23/6912,1/276$；单私有杂合标记 $a=0,b=1/2$ 时分别为 $71/2304,3/92$。这两组数按全部 25 个阳性计数的精确有理概率复算。`plugin_expectation`、`plugin_variance` 处理有限计数，`plugin_variance_limit` 与 `corrected_variance_limit` 处理两个极限。[Lean 证明](../Lean/ExtensionAffineVariance.lean) · [原稿的首阶检查](../E07-5/regular_estimation.py)

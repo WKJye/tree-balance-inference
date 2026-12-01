@@ -1,0 +1,1 @@
+Positive ancestral clones: 4 explicit resolutions x 720 assignments agree; each p_high=1/720, certified common upper bound=1/240.

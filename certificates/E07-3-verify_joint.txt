@@ -1,0 +1,11 @@
+e (Fraction(13, 1000), Fraction(89, 1000)) a (Fraction(591, 1000), Fraction(19, 25)) old edge length (Fraction(459, 541), Fraction(639, 361)) accepted ['fork', 'chain']
+fork true [(0.641246457, 0.641246545, (Fraction(987, 16000), Fraction(19, 25), Fraction(459, 541))), (0.929921569, 0.929921569, (Fraction(13, 1000), Fraction(591, 1000), Fraction(639, 361)))]
+chain true [(0.002435462, 0.002435462, (Fraction(13, 1000), Fraction(591, 1000), Fraction(639, 361))), (0.113801079, 0.113801079, (Fraction(89, 1000), Fraction(19, 25), Fraction(459, 541)))]
+true minus reported (-0.86796454, 0.05952157)
+fork pruning [(-0.113237015, -0.113236871, (Fraction(1329, 16000), Fraction(591, 1000), Fraction(459, 541))), (-0.036954431, -0.036954431, (Fraction(13, 1000), Fraction(591, 1000), Fraction(639, 361)))]
+chain pruning [(0.002435462, 0.002435462, (Fraction(13, 1000), Fraction(591, 1000), Fraction(639, 361))), (0.113801079, 0.113801079, (Fraction(89, 1000), Fraction(19, 25), Fraction(459, 541)))]
+marginal coverage 200 1/25 0.99431454
+marginal coverage 200 17/25 0.99018027
+marginal coverage 200 11/20 0.98951507
+marginal coverage 10 3/5 0.99227566
+marginal coverage 10 2/5 0.99227566

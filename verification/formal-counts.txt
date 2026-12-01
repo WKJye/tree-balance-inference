@@ -1,0 +1,15 @@
+ExtensionAssignment: 78 theorems
+ExtensionConditionalDepth: 10 theorems
+ExtensionInference: 45 theorems
+ExtensionInferenceCalibration: 32 theorems
+ExtensionInferencePruning: 31 theorems
+ExtensionTreeKernel: 48 theorems
+ExtensionHiddenAtom: 24 theorems
+ExtensionJointProjection: 16 theorems
+ExtensionCohortBounds: 17 theorems
+ExtensionCoxFit: 59 theorems
+ExtensionMissedSampling: 15 theorems
+ExtensionSamplingPatterns: 33 theorems
+ExtensionAffineCells: 18 theorems
+ExtensionAffineVariance: 14 theorems
+440 theorems across 14 mathematical modules passed the axiom audit.

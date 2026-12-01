@@ -1,0 +1,173 @@
+\section{Finite sampling and the choice of a score null hypothesis}
+On a fixed tree of known metric and positive support, let $F(p)=\BB(T,p)$.
+For $n$ independent labelled cells let $X\sim\mathrm{Multinomial}(n,p)$,
+$\widehat p=X/n$, $\Sigma=\operatorname{diag}(p)-pp^\top$. In the relative
+interior of the given support $F$ is analytic: the fork masses are linear
+and every active denominator in the pair representation is positive.
+For $v_i=e_i-p$ put $d_i=D_{v_i}F(p)$, $h_i=D^2_{v_i}F(p)$,
+$V=\sum p_i d_i^2$, $c=\tfrac12\sum p_i h_i$.
+
+\begin{proposition}[Regular and stationary points]
+At a fixed interior point $\E F(\widehat p)=F(p)+c/n+O(n^{-2})$, and
+$\sqrt n(F(\widehat p)-F(p))\Rightarrow N(0,V)$.
+If the tangential gradient vanishes, with $Z\sim N(0,\Sigma)$,
+\[
+ n\{F(\widehat p)-F(p)\}\Rightarrow \tfrac12 Z^\top D^2F(p)Z .
+\]
+On the saturated multinomial model $d_i$ is the efficient influence
+function at a regular point. The plug-in bias correction $c(\widehat p)/n$
+and delete-one jackknife preserve first-order variance.
+\end{proposition}
+\begin{proof}
+On a fixed closed interior neighborhood apply Taylor's formula; the
+probability of leaving it is exponentially small and $F$ is bounded.
+The centered multinomial covariance is $\Sigma/n$, third central moments
+and fourth absolute moments are $O(n^{-2})$, giving the expectation.
+The CLT and Taylor expansion to first or second order give the two laws.
+For a tangent vector $v$, $\sum v_i=0$, the likelihood score for category
+$i$ is $v_i/p_i$. Its covariance with $d_i$ is $D_vF$, since
+$\sum p_i d_i=0$. These scores span all centered functions of the
+observation. Thus the influence function is efficient. A correction
+estimated on a fixed interior neighborhood, with bounded fallback, removes
+the $1/n$ expectation term. Equivalently, let $\bar F_{-}$ be the average
+leave-one-out statistic. Exchangeability gives
+$\E\bar F_-=\E F(\widehat p_{n-1})$. Expanding the expectation through
+$n^{-2}$ with remainder $O(n^{-3})$ by higher smoothness and multinomial
+moments shows $nF(\widehat p)-(n-1)\bar F_-$ has bias $O(n^{-2})$
+\cite{quenouille}. A stationary quadratic form need not be normal.
+A Hessian vanishing on the tangent space requires a higher-order analysis.
+\end{proof}
+For independent read counts $K_l\sim\mathrm{Bin}(m_l,r_l)$ with known
+$r=a+Ap$ and $m_l/n\to\lambda_l>0$, a known affine left inverse with
+linear part $G$ gives covariance
+$G\operatorname{diag}(r_l(1-r_l)/\lambda_l)G^\top$ at scale $n$.
+Use it in the delta formulas above. In free coordinates with Jacobian
+$A_\xi$ the regular likelihood information is
+$A_\xi^\top\operatorname{diag}(\lambda_l/[r_l(1-r_l)])A_\xi$.
+If an inverse estimator has its own first-order bias its gradient term
+must also be included. The score is identifiable precisely if it is
+constant on observational equivalence classes. For instance two undistinguished
+terminal types with shares $(.5,.5)$ or $(.9,.1)$ give the same total
+read probability but scores 1 and .36. In finite samples intersect
+Bonferroni-adjusted binomial marginal intervals with the simplex and the
+measurement equations, then project as in Theorem~\ref{prj}.
+
+\begin{theorem}[Two-terminal affine assay]\label{affine}
+For two mutually nonancestral support nodes with shares $u,1-u$,
+$F=4u(1-u)$ for every positive distance. Let
+$K\sim\mathrm{Bin}(n,r)$, $r=a+bu\in[0,1]$, known $b\ne0$, $n>1$.
+Write $r'=K/n$, $u'=(r'-a)/b$, $v=r(1-r)$. The unclipped statistic
+\[
+ T=4\{u'(1-u')+r'(1-r')/[(n-1)b^2]\}
+\]
+is unbiased and has variance
+\[
+ \Var T=\frac{16(1-2u)^2 v}{n b^2}
+              +\frac{32v^2}{n(n-1)b^4}.
+\]
+For the plug-in statistic $P=4u'(1-u')$, put
+$g=4(1-2u)/b$, $c=-4/b^2$. Then
+\[
+ \E P=F+cv/n,\qquad
+ \Var P=nv\big(g/n+c(1-2r)/n^2\big)^2+
+             2n(n-1)v^2(c/n^2)^2 .
+\]
+\end{theorem}
+\begin{proof}
+The only positive pair has split masses $u,1-u$ and its pair weight
+cancels in the ratio. At a boundary atom the score is zero by convention.
+Let $Y_i$ be the centered Bernoulli observations, $Y=\sum_iY_i$,
+$Q=Y^2-(1-2r)Y-nv=2\sum_{i<j}Y_iY_j$.
+Independence and centering give $\E Y=\E Q=\E YQ=0$,
+$\E Y^2=nv$, $\E Q^2=2n(n-1)v^2$. Direct expansion yields
+$T-F=gY/n-4Q/[n(n-1)b^2]$ and
+$P-F=gY/n+cY^2/n^2$. Substitute the orthogonal representation of
+$Y^2$ to obtain all formulas. Thus both estimators have limiting
+$n$ times variance $g^2v$. For direct cells at $u=1/2$ the exact
+corrected variance is $2/[n(n-1)]$. Further,
+$n[1-F(\widehat p)]\Rightarrow (Z+2h)^2$ for
+$u=1/2+h/\sqrt n$, $Z$ standard normal, by the binomial CLT.
+\end{proof}
+Inverse binomial intervals give finite-sample score coverage even at the
+stationary point. For $n=24$ at $u=.5$, exact enumeration over 25
+counts gives coverage $.97734$ for direct cells and $.96963$ for a
+single heterozygous read channel $r=u/2$, at nominal $.95$.
+Their mean interval widths are $.31225$ and $.80498$. A feasible affinely
+corrected frequency can fall outside $[0,1]$; clipping changes unbiasedness.
+With three terminals an unbiased fixed-sample estimator generally fails to
+exist: its expectation under multinomial sampling is a polynomial of
+degree at most $n$, whereas the three-leaf score has a nonpolynomial
+rational restriction \cite{pruning}.
+
+\subsection{A composite score null on a four-node star}
+Consider a root with own mass and three terminal masses $a,b,c$,
+$s=a+b+c$, on edges of lengths $1,2,4$. The simple reference is the
+uniform four-node law $p_0$. A first alternative, $p_L=(.25,.55,.15,.05)$,
+redistributes the leaves; a second, $p_R=(.55,.15,.15,.15)$, increases
+the root mass. For this star, $J^1$ is normalized entropy on the positive
+leaves (zero with at most one), and $J^{1c}=sJ^1$. The order-one generalized
+branch-length score $ {}^{1}J_N$ uses Noble and Verity's section weights
+\cite{noble}; a single active branch scores one and a root-only observation
+is assigned one in this comparison.
+
+\begin{proposition}[Sharp root-abundance test]
+On a three-leaf star with arbitrary positive edge lengths,
+\[
+ \BB\le f(s)=\frac{s(9-s)}{27-27s+8s^2},\qquad J^{1c}\le s ,
+\]
+with simultaneous equality for equal leaf masses when $s>0$.
+At $p_0$, $\BB=.55$, $J^{1c}=.75$. In 24 independent cells, for either
+score $F$, the most powerful level-.05 test against $p_R$ under the
+composite null $F(p)\ge F(p_0)$ has power $.9255216710$ (rounded).
+\end{proposition}
+\begin{proof}
+Write $e_2=ab+bc+ca$, $e_3=abc$, and total edge length $l$.
+The contribution of leaf pair $a,b$ to the numerator is
+$ab(1-c l_c/l)\beta_{ab}$. The ancestral pairs contribute zero.
+Summing gives $N\le e_2-e_3$, and $W=s(1-s)+s e_2-e_3$.
+At fixed $s,c$, averaging $a,b$ increases $e_2$ by $\delta$ and
+$e_3$ by $c\delta$. The sign of the derivative of $(e_2-e_3)/W$ in
+$\delta$ is the sign of
+$(1-s)[s(1-c)+ce_2-e_3]\ge0$, since $ce_2-e_3=c^2(a+b)$.
+Repeatedly averaging largest and smallest coordinates gives equality
+of the three leaves, where all pair split scores are one. Substitution
+gives $f$, and the one-atom case follows directly. Differentiation
+gives numerator $243-54s-45s^2>0$ for $f'$. Thus both nulls require
+$s\ge.75$. The root count $K$ has law $\mathrm{Bin}(24,1-s)$.
+Reject above 10 and randomize at 10 with the fraction chosen to make
+the upper tail exactly .05 at $s=.75$ (approximately $.8600243916$).
+Binomial monotonicity proves validity and $p_0$ attains size .05.
+The likelihood ratio $p_R/p_0$ on a count vector is proportional to
+$(.55/.25)^K(.15/.25)^{24-K}$, strictly increasing in $K$. The
+Neyman--Pearson bound for $p_0$ therefore proves optimality on the full
+null, and its binomial power gives the value claimed.
+\end{proof}
+For $J^1$ and $ {}^{1}J_N$ the null threshold is one: any configuration
+with multiple positive leaves must give them equal masses to reach it.
+For $ {}^{1}J_N$ this follows already from the positive-length first
+section containing all these branches; one-branch cases have value one.
+In particular $p_R$ belongs to both nulls. Conditional on the root count
+and the \emph{observed} set of nonzero leaf categories, under any equal-leaf
+null each feasible leaf-count vector has weight proportional to its
+multinomial coefficient. The positive population support and leaf-mass
+scale cancel. Order by the sum of squared leaf counts and randomize at each
+conditional boundary to get exact size .05, including degenerate strata.
+Its power at $p_L$ is $.8470567621$, while its power at $p_R$ is $.05$.
+For the other two scores the root-only test has power $.05$ at $p_L$;
+optimality was proved only in the $p_R$ direction.
+
+The separate simple-null experiment compares absolute discrepancies of
+plug-in scores from their own value at $p_0$. It enumerates all 2,925
+cell-count configurations or 2,197 independent three-locus outcomes
+at 12 reads per locus. Each score orders outcomes differently even at
+fixed type-I error. The recorded program specifies the 12-decimal tie
+rule and gives the resulting bias, RMSE, leave-one-out corrections and
+powers. Substituting this point-null calibration for a composite-null
+test would remove the size guarantee away from $p_0$.
+
+\begin{figure}[tb]
+\centering\includegraphics[width=.74\textwidth]{figures/composite-power.pdf}
+\caption{Enumerated rejection probabilities under the two alternatives
+for tests calibrated on each score's composite null. The dashed line
+marks the common size at the uniform reference.}
+\end{figure}

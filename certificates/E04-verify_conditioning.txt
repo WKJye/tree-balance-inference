@@ -1,0 +1,2 @@
+PASS: 544 complete-tree analyses; joint and marginal p-values superuniform at all attainable thresholds under both nulls.
+PASS: 32 partial-tree/model/direction/reference cases, plus three seven-leaf abundance orders, coverage correction and strict effect threshold.

@@ -1,0 +1,169 @@
+\section{Topology and abundance under conditional null laws}
+Let a rooted full binary tree on $n\ge2$ labelled leaves have unit-length
+edges, zero internal mass and positive leaf weights $w_i$ with total $M$.
+Write $p_i=w_i/M$, $d_i$ for edge depth, $D=\sum_iw_i d_i$,
+$S=\sum_i d_i$, $H=-\sum p_i\log_2p_i$. The node entropy numerator at a
+split of child masses $a,b$ is $g(a+b)-g(a)-g(b)$, $g(x)=x\log_2x$.
+Telescoping and summing incoming mass over edges give
+$J^1=C/D$, $C=g(M)-\sum g(w_i)=MH$. For higher common outdegree replace
+the entropy base by that degree. For internal own mass or unequal degrees
+we use the original node score, computing the normalized child entropy
+on each branching and weighting by the total strict descendant mass.
+An observed unary split has zero entropy and contributes its strict
+descendant mass to the depth denominator.
+Let $q_i=2^{-d_i}$, $u_i=1/n$. Kraft equality yields
+\[
+ H(1/J^1-1)=D_{\rm KL,2}(p\Vert q)
+ =(\bar d-\log_2 n)+(\log_2 n-H)+\sum_i(p_i-u_i)(d_i-\bar d),
+ \qquad \bar d=S/n.
+\]
+The last term equals the difference between sampling a leaf by mass and
+uniformly. The first two are respectively $D_{\rm KL,2}(u\Vert q)$
+and $D_{\rm KL,2}(p\Vert u)$. Equal values of $J^1$ can therefore arise
+from different contributions.
+
+\begin{theorem}[Exact stratified placement law]
+On a fixed shape, permute the indexed weights independently and uniformly
+within specified strata $g$. Put $W_g=\sum_{i\in g}(w_i-\bar w_g)^2$ and
+$V_g=\sum_{i\in g}(d_i-\bar d_g)^2$. Then
+\[
+ \E D=\sum_g n_g\bar w_g\bar d_g,\qquad \Var D=\sum_{g:n_g>1}W_gV_g/(n_g-1).
+\]
+The full distribution is the convolution of the stratum histograms below.
+The extrema of $D$ are obtained by opposite and identical sort orders
+within every stratum, respectively. With these extrema $D_-,D_+$,
+$\mu=\E D$,
+\[
+ \frac{C\Var D}{\mu^2D_+}\le\E J^1-C/\mu\le\frac{C\Var D}{\mu^2D_-}.
+\]
+\end{theorem}
+\begin{proof}
+The variance of one assigned weight in a stratum is $W_g/n_g$.
+Distinct positions have covariance $-W_g/[n_g(n_g-1)]$ since the sum
+is fixed. Apply these to the depth dot product and add independent
+strata. Consider depth values $h_j$ with multiplicities $c_j$.
+Process the labelled weights in order; from remaining counts $(c_j)$
+and current sum $x$, assigning the next weight $w$ to depth $h_j$
+gives state $(c-e_j,x+wh_j)$ with multiplicity $c_j$. Each transition
+selects a distinct remaining labelled position, so the terminal
+histogram counts each permutation exactly once. Normalize by $n_g!$
+then convolve. Tied weights require no special removal of permutations.
+The rearrangement inequality follows by pair exchanges. Finally expand
+$1/D=1/\mu-(D-\mu)/\mu^2+(D-\mu)^2/(\mu^2D)$. The variance formula
+also characterizes degeneracy: each stratum must have either common
+weights or common depths.
+\end{proof}
+For integerized weights, $q$ depth types, $A=\prod_j(c_j+1)$ and
+$H_0=1+(\max d)\sum w_i$, at most $qAH_0$ transitions and $AH_0$
+states suffice per stratum before convolution. This is a count of
+arithmetic operations. An arbitrary exact atom query can encode a
+counting problem with binary input sizes.
+
+\begin{proposition}[Two adjacent depths already give counting hardness]
+Computing $\PP(D=b)$ for an input target and labelled positive integer
+weights on an unstratified full binary tree is \#P-hard under polynomial
+time Turing reductions, even with just two adjacent levels of leaves on
+a prescribed shape family. The corresponding labelled count is in \#P.
+\end{proposition}
+\begin{proof}
+Given labelled positive subset-sum items $a_1,\ldots,a_m$ and target $t$,
+let $r$ be the smallest power of two at least $m$ and $k=\log_2(2r)$.
+Split $r$ leaves in a perfect $2r$-leaf tree, obtaining $r$ shallow leaves
+at depth $k$ and $2r$ at $k+1$. Give the items weights $1+K+a_i$,
+$K=1+\sum a_i$, and the remaining $3r-m$ labels weight one. The shallow
+labels form a uniform $r$-subset. Their total equals $(k+1)M-D$.
+The probability $p_j$ that this sum is $r+jK+t$ counts exactly
+$j$ items summing to $t$, with $\binom{3r-m}{r-j}$ possible filler sets.
+Thus $\sum_{j=0}^m p_j\binom{3r}r/\binom{3r-m}{r-j}$ solves counting
+subset sum \cite{qi} with polynomial-size queries. Guessing one
+permutation and verifying the sum proves membership for the count.
+\end{proof}
+
+\subsection{Integrating topology}
+Under PDA use uniform unordered labelled binary trees. Under Yule use
+uniform labelled splitting histories with the ranks forgotten. In both
+models shapes are independent of the supplied weight multiset and the
+conditional label assignment is uniform. For a submultiset vector $c$ of
+weight types $v_j$, let $N_c(x)$ count objects of weighted depth $x$
+on fixed actual labels. For singletons $N_c(0)=1$. Choose an anchor
+label of type $h$ and place it in the first root child. For
+$0\le a\le c$ componentwise, $a\ne0,c$,
+$a_h\ge1$, put $k=|a|$, $s=|c|$. Then
+\[
+ N_c(x)=\sum_a\binom{c_h-1}{a_h-1}\prod_{j\ne h}\binom{c_j}{a_j}
+        r_s(k)
+ \sum_{u+v=x-\sum c_jv_j}N_a(u)N_{c-a}(v),
+\]
+where $r_s(k)=1$ for PDA and $\binom{s-2}{k-1}$ for Yule. The binomials
+choose exactly the first child's labels. Every root split increases each
+leaf depth by one; in Yule the two ordered event lists may be interleaved
+in $r_s(k)$ ways. This proves the recursion by induction.
+Dividing the result by $(2n-3)!!$ or $\prod_{j=2}^n\binom j2$ gives the
+two laws, and mapping $x\mapsto C/x$ gives every moment of $J^1$.
+With $t$ distinct weights and histogram supports of size $K$, at most
+$\prod_j\binom{c_j+2}{2}$ choices of subvector pairs enter. At fixed $t$
+each type's sum of depths is bounded by $n(n-1)$, so the explicit table
+is polynomial in the input size. Weights $(n+1)^{i-1}$ encode the
+individual depths as separate digits. On a comb they produce $n!/2$
+distinct values, showing the obstruction to general polynomial output.
+
+In one exchangeability stratum, write
+$V=n^{-1}\sum(d_i-\bar d)^2$, $Q=\sum(w_i-M/n)^2$. Conditioning on
+shape and using the theorem gives
+\[
+ \E D=(M/n)\E S,\qquad
+ \Var D=(M/n)^2\Var S+\frac{nQ}{n-1}\E V .
+\]
+Known finite moments for $S,V$ give all these quantities in $O(n)$
+rational operations \cite{coronado}. For
+$P=\sum p_i^2-1/n$ the ratio of within-shape to between-shape variance is
+$G=[n/(n-1)](\E V/\Var\bar d)P$ when $\Var\bar d>0$.
+Thus $\operatorname{Corr}(D/M,\bar d)=(1+G)^{-1/2}$.
+Substitution of the cited Yule and PDA moments gives the respective
+multipliers $G/P\sim 2\log n/(7-2\pi^2/3)$ and
+$G/P\to2/(10-3\pi)$, with the multiplier understood independently of $P$.
+For weights $(1,7,6,4)$, $\PP(D\ge41)=1/3$ under PDA and $5/18$
+under Yule.
+
+\subsection{Ambiguous reconstruction and calibration}
+If topology is constrained by a set of rooted triplets and required or
+forbidden clades, run the same split recursion on label subsets. Reject
+an incompatible cluster or root split; a triplet wholly on one side is
+passed to that child. Each accepted split joins child depth profiles
+$h',h''$ into $(0,h'+h'')$. Within each resulting group retain counts
+and the extremal labelled-depth sums with their witnesses. The preceding
+bijection proves exactness by induction. The inclusive placement tail for
+a given profile depends monotonically on the observed $D$; therefore its
+endpoint values within that group occur at these stored extrema. This
+gives attainable bounds on the single-tree placement effect and its tail
+over compatible reconstructions. For the effect use the same profile's
+null mean of $C/D$ on both extrema.
+
+For a general tree and an allowed common permutation group put
+$L_\pi\le J(T,\pi w)\le U_\pi$ for all candidates $T$. Synchronous
+evaluation over this one group gives for the high-score tail
+\[
+ \PP_\pi(L_\pi\ge U_0)\le p_T\le\PP_\pi(U_\pi\ge L_0).
+\]
+It also puts $J(T,w)-\E_\pi J(T,\pi w)$ between
+$L_0-\E_\pi U_\pi$ and $U_0-\E_\pi L_\pi$. Both assertions follow from
+pointwise inequalities. This permits positive internal mass and unresolved
+multifurcations. For ten labelled vertices in the supplied example,
+four admissible resolutions have individual tails $1/720$; the computable
+common upper bound is $1/240$.
+
+On every finite orbit, ordering statistic values and summing masses up
+through each tie gives a conservative inclusive tail, and splitting each
+tie by an independent uniform variable gives an exact uniform rank
+\cite{perm}. Under a specified topology law and its conditional placement
+law, a randomized placement rank is conditionally uniform on every shape.
+It is therefore independent of a separately randomized shape rank.
+Consequently $1-(1-\min(p_{\rm shape},p_{\rm place}))^2$ is exact for
+the randomized ranks and conservative for inclusive ranks by pointwise
+domination. For a fixed orbit alternative tilted by $s^D$, $s>1$, the
+upper-$D$ test with boundary randomization is most powerful by likelihood
+ratio ordering. Calibrating a statistic of the whole candidate set by
+recomputing it for every permutation tests the common exchangeability
+null. To assert rejection on \emph{each} admissible tree use the largest
+individual $p_T$. These operations can yield different decisions even on
+seven leaves, as the supplied power enumeration shows.

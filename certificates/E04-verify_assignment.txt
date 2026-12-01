@@ -1,0 +1,5 @@
+odds 1 power 0.047222 randomized power 0.05
+odds 5/4 power 0.306298 randomized power 0.317854
+odds 3/2 power 0.557565 randomized power 0.571658
+odds 2 power 0.810571 randomized power 0.820703
+36 stratified depth laws, 6 tree models at two precisions, and 89 subset-sum counts verified.
